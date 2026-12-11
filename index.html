@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JmhGZXMAEMgMLS+/PNq99woIEnPcYlYzOXqHcuqN7xQ=' 'sha256-lTxyOkwf/n8i8kAtKQaQPevHTpDagjZyvKD8qP9HwGU=' 'sha256-uMUkCsD/MXZKHJWpCIUc1pYrvGeVsCtD5hQ30dOgQVU='; style-src 'sha256-5Fuezmjj2Y9lKg9v/8/GCm4mxUDK8G/wDyw9NcK70Ow=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; manifest-src 'self'; worker-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Z26nhrmBF3r2LLAPkNlNvBhc/c/PiP7JK6zwkI+BIb4=' 'sha256-Af1vJlp1Zx5OTzkNvHDUBPjjCHsY/SnbpnAnFWHYtFc=' 'sha256-uMUkCsD/MXZKHJWpCIUc1pYrvGeVsCtD5hQ30dOgQVU='; style-src 'sha256-5Fuezmjj2Y9lKg9v/8/GCm4mxUDK8G/wDyw9NcK70Ow=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; manifest-src 'self'; worker-src 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#066b75">
@@ -225,10 +225,10 @@ ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12p
 <script>
 /* ---- BRAND and CONTACT: edit here ---- */
 var BRAND = {name:"BillPing"};
-var CONTACT = {whatsapp:"923009560955"};   /* your WhatsApp number with country code, digits only, for payment notes */
+var CONTACT = {whatsapp:"923009560955",showDetails:true};   /* your WhatsApp number with country code, digits only, for payment notes */
 var DEST = [
-  {id:"skrill", label:"Skrill", note:"Skrill email", detail:""},
-  {id:"easypaisa", label:"Easypaisa", note:"Easypaisa account (IBAN)", detail:""}
+  {id:"skrill", label:"Skrill", note:"Skrill email", detail:atob("SGF6ZWwuTnlsZUBnbWFpbC5jb20=")},
+  {id:"easypaisa", label:"Easypaisa", note:"Easypaisa account (IBAN)", detail:atob("UEsxN1RNRkIwMDAwMDAwMDYxMjg0MDQ5")}
 ];
 var VIA = [
   {id:"bank",      label:"Bank transfer", phrase:"bank transfer", field:"Name on your bank account", ph:"Account holder name"},
@@ -555,7 +555,7 @@ var UNLOCK_HASHES = ["dfa9ed39b80d521a455d9f2be036f4152420eba96a88972422292301d4
     $("payerLabel").textContent = "3. " + via.field;
     $("payerField").placeholder = via.ph;
     $("resTitle").textContent = "Send $1 via " + (via.phrase || via.label) + " to " + to.label;
-    var onRequest = !!CONTACT.whatsapp;   /* details are sent privately on request, never shown on the page */
+    var onRequest = !!CONTACT.whatsapp && !CONTACT.showDetails;   /* without showDetails, details are sent privately on request */
     $("destNote").textContent = onRequest ? "Payment details" : to.note;
     $("destDetail").textContent = onRequest ? "Sent to you on WhatsApp when you ask" : to.detail;
     $("copyDest").hidden = onRequest;
@@ -563,10 +563,10 @@ var UNLOCK_HASHES = ["dfa9ed39b80d521a455d9f2be036f4152420eba96a88972422292301d4
     var note = BRAND.name + " unlock, $1 via " + (via.phrase || via.label) + (who ? ", from " + who : "") + ". Ref " + REF;
     $("noteText").textContent = note;
     var a = $("sendNote");
-    if (onRequest) {
+    if (CONTACT.whatsapp) {
       a.hidden = false;
-      a.textContent = "Ask for payment details on WhatsApp";
-      a.href = "https://wa.me/" + CONTACT.whatsapp + "?text=" + encodeURIComponent("Hi, I would like to unlock " + BRAND.name + ". " + note);
+      a.textContent = onRequest ? "Ask for payment details on WhatsApp" : "Paid? Send proof on WhatsApp for your code";
+      a.href = "https://wa.me/" + CONTACT.whatsapp + "?text=" + encodeURIComponent((onRequest ? "Hi, I would like to unlock " : "Hi, I have paid to unlock ") + BRAND.name + ". " + note);
     } else a.hidden = true;
   }
   $("payerField").addEventListener("input", renderPay);
