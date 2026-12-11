@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Z26nhrmBF3r2LLAPkNlNvBhc/c/PiP7JK6zwkI+BIb4=' 'sha256-Af1vJlp1Zx5OTzkNvHDUBPjjCHsY/SnbpnAnFWHYtFc=' 'sha256-uMUkCsD/MXZKHJWpCIUc1pYrvGeVsCtD5hQ30dOgQVU='; style-src 'sha256-5Fuezmjj2Y9lKg9v/8/GCm4mxUDK8G/wDyw9NcK70Ow=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; manifest-src 'self'; worker-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VrWVJkYWl1AzFxeglG+EA+YvdIgrPiXe0O+fjSaejwo=' 'sha256-BwFXOy5KsRli0Rj0O7HHQJqLq+iLRVszh/HpPbRZWtY=' 'sha256-uMUkCsD/MXZKHJWpCIUc1pYrvGeVsCtD5hQ30dOgQVU='; style-src 'sha256-5Fuezmjj2Y9lKg9v/8/GCm4mxUDK8G/wDyw9NcK70Ow=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; manifest-src 'self'; worker-src 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#066b75">
@@ -200,11 +200,12 @@ ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12p
   </section>
 
   <section class="card" id="unlockCard" aria-labelledby="h-unlock">
-    <h2 id="h-unlock">Unlock for 30 days, $1</h2>
-    <p class="fine">The first 3 bills are free. After that, unlock for $1 for 30 days. Pay, send your payment note, and you get a code to enter below.</p>
-    <div class="step"><span class="lbl" id="lbl-via">1. Pay via</span><div class="chips" role="group" aria-labelledby="lbl-via" id="viaChips"></div></div>
-    <div class="step"><span class="lbl" id="lbl-to">2. Send to</span><div class="chips" role="group" aria-labelledby="lbl-to" id="toChips"></div></div>
-    <label for="payerField"><span id="payerLabel">3. Your details</span>
+    <h2 id="h-unlock">Unlock: $1.50 a month or $12 a year</h2>
+    <p class="fine">The first 3 bills are free. After that, choose a plan: $1.50 per month or $12 per year. Pay, send your payment note, and you get a code to enter below.</p>
+    <div class="step"><span class="lbl" id="lbl-plan">1. Plan</span><div class="chips" role="group" aria-labelledby="lbl-plan" id="planChips"></div></div>
+    <div class="step"><span class="lbl" id="lbl-via">2. Pay via</span><div class="chips" role="group" aria-labelledby="lbl-via" id="viaChips"></div></div>
+    <div class="step"><span class="lbl" id="lbl-to">3. Send to</span><div class="chips" role="group" aria-labelledby="lbl-to" id="toChips"></div></div>
+    <label for="payerField"><span id="payerLabel">4. Your details</span>
       <input id="payerField" type="text" maxlength="60" autocomplete="off">
     </label>
     <div class="result">
@@ -214,7 +215,7 @@ ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12p
       <a class="btn" id="sendNote" target="_blank" rel="noopener" href="https://wa.me/" hidden>Send the note on WhatsApp</a>
     </div>
     <p class="fine">For Easypaisa and JazzCash, the equivalent in rupees will be deducted. The amount may vary according to the rate and bank charges. Not every service can send to every account. If yours cannot send to one, choose the other. What you type here stays on your phone.</p>
-    <label for="codeField">4. Enter your unlock code
+    <label for="codeField">5. Enter your unlock code
       <input id="codeField" type="text" maxlength="20" autocomplete="off" placeholder="BP-XXXX-XXXX">
     </label>
     <div class="actions"><button type="button" id="unlockBtn" class="primary">Unlock</button></div>
@@ -244,6 +245,8 @@ var VIA = [
 ];
 /* SHA-256 hashes of valid unlock codes. The codes themselves are not stored here. */
 var UNLOCK_HASHES = ["dfa9ed39b80d521a455d9f2be036f4152420eba96a88972422292301d415e793", "59f01838d6937e87b1cd65b6826a12b357686ea6ff0c824b21b6f921b9886fce", "1b4965f245d7ae4364291be411a5017e30a1892a24804ebf9b17df1d4758f1af", "988a25a7df163f4d3914d75509d453e25c79cbd0191414c9b04b365ad1857f70", "e1afa67b3650671556883ce45c034a897f051394cf9f414454a2e1f77f60c0fe", "810ec6e09f74f22718f0627cec6fc0f0934c2671145e33fee4193ef1539ce4c7", "1d05878e2fa4f55c3a27fa0292c9035d07018d6ebadd6c005a42c945d52c6c1c", "3217ae85a114bc4fc6b36a8c817a26a4b895fa8e704b5844fd032af71dae0f91", "2670910c05f8623da57cc8f4910d4f2f0b884e544b9a1fbf2f6845cb17d80619", "d3da0d150af769db8ba75c7385e43fc7dbd017773dac9436ea0f28230b8c8466", "4eef74e77525739d6d625f474a4f2ee81e8662ff154dbefbab4266c9885bae64", "2cffca8fe1aa7823a795018a1e9d498970be826b313c92b5c6cd313bd250f5f6", "036032ec509e5f76b1bc2f0b1087e643c7abc85d1a6f59c6adc8ee14d3e12fca", "282be2f18e999629e7fcef2d3b4e0ace7ddb1713b977832d10eccc1f217e4ccb", "019c87c8609ac3afb0280670610aa274a2d96f9899ec14eab57b92d0eb99c9c0", "3e64ceb9548beaaee97ef9a293ae0483ca291b6f2046cd10e0ac2963d883e0cd", "97e545863aa351d2c74d3c78dd227c86ca05b8fd83254731a8a3647c0f05ba92", "9aa186ed6bb2c87dd50a4db37811ec2689e1bfbf4741b4f30b6f47f11a4cfc04", "06895bddfdb69e794089f17a13988753a6aa9cc7abad9fefeb5b7123aa2a69c9", "c9835b0b3eea334b603bc648f7940e73d6a86721b06e3d5f7d15b74fd8328705", "0e5356dd53cdb223222f0d6d5d0ee73affeae4e18eb532f56463af1397ae7276", "fef465c716bc55924db89ea6dd5f78ec04c6019cb84ba1716e9cc580e0dc95a3", "19e2b9e6ed91aec86a8502086262066bd456b2bf0527d347fb4a9c9d2baedb98", "acd762496dd4d317416ac789786b21c0b5404c4bdcf267404bbd11fc8cd6a661", "daba47560f12787c408f928509a35136911c8b8b2930c91a95a24b2e3246a462", "5f7475839c32462532b9e593ebc6bcfd4779622c1eeab49d4a463a983e030ada", "abafd05d8e1c05f5c013bba21f16fbda5d0d67294dc49a97bba6de37b9ca2da4", "0cf561c2e27370901bd776e4142931534aef1011e041dc944017af0bc107bce0", "86bef9d615c386180cd739c90ee48595aa81ca24fbeecc788d1efa70f6f95dcf", "82ad4292ecb5846a1db903be72a78254f3e33da9e2840bc45c35d9082eada1d4"];
+var YEAR_HASHES = ["4be6da5801662f937af19dde2086bd05d340d169089aa4a05ccaffc0189b885a", "103f078fc1c6dea9319e899e8c1acee71d8214df44466dde01e139e48d831968", "72664f7e9d0778f1ede0acf5d73fd250ffd7b81e4e2e598351743aa5939ece2d", "518723d10640b8f175ac703bb30a703eab5dd7e8d462cedada5b40dd622c1aa4", "7207ada4d8363089539d23280ab103b5a791076979cc3bac8f2d2345e236596f", "645f48474b4899f7d2b64024d14519b1598425a2fbff54f48d2568fd094a2ef4", "f6d5fad0b3f938662832cd64816d638558ce59e663b98a7a592b0742b4328367", "e37a291edb7953f41a591271d4662fac8159b62ea4bdaa8bb58a6ea16165b05a", "3f785025c31315e2758051540bb88cdd0fce5e355ee8582a535d70721ae3ab03", "fe1ef60299390e8eca0b8df295abac269429e4a004c6f91cf3757cb7e92a5a61", "e8acdaebd9d38a047a748df49c34d85ede20db882d4cee18d8d4730d7118976e", "9ce4fc1c90c8ebb2a1cd5844d62d933967d02bfd09fda63c02a52e014f2c98ff", "c96499b1009a47ba1278dbbb235b46f1fa52111a48da033b68f0a5b9525724fb", "80599fd707eb56d034fc8d878faa1244ceade64867a22dd151f29b7c38bad5c6", "7db06af2d7e7f0f56d0d5a97834ff5474eb38c009974236f50fd7b0f5c2ef19e"];
+var PLANS = [{id:"m", label:"$1.50 / month", price:"1.50", name:"monthly"}, {id:"y", label:"$12 / year", price:"12", name:"yearly"}];
 </script>
 <script>
 (function(){
@@ -351,7 +354,7 @@ var UNLOCK_HASHES = ["dfa9ed39b80d521a455d9f2be036f4152420eba96a88972422292301d4
     if (state.used < FREE) { state.used++; state.counted = state.no; save(); renderStatus(); return true; }
     var m = $("lockMsg");
     m.hidden = false;
-    m.textContent = "You have used your 3 free bills. Unlock for $1 below to keep sending.";
+    m.textContent = "You have used your 3 free bills. Unlock below ($1.50 a month or $12 a year) to keep sending.";
     try { $("unlockCard").scrollIntoView({behavior:"smooth", block:"start"}); } catch(e) {}
     return false;
   }
@@ -532,7 +535,7 @@ var UNLOCK_HASHES = ["dfa9ed39b80d521a455d9f2be036f4152420eba96a88972422292301d4
   }
 
   /* ---- unlock: pay, send note, enter code ---- */
-  var pay = {via:"wise", to:"skrill"};
+  var pay = {plan:"m", via:"wise", to:"skrill"};
   var REF = "BP-" + (function(){
     var a = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", s = "";
     for (var i = 0; i < 4; i++) s += a.charAt(Math.floor(Math.random() * a.length));
@@ -549,18 +552,19 @@ var UNLOCK_HASHES = ["dfa9ed39b80d521a455d9f2be036f4152420eba96a88972422292301d4
     });
   }
   function renderPay(){
-    var via = byId(VIA, pay.via), to = byId(DEST, pay.to);
+    var via = byId(VIA, pay.via), to = byId(DEST, pay.to), plan = byId(PLANS, pay.plan);
+    renderChips($("planChips"), PLANS, pay.plan, function(id){ pay.plan = id; renderPay(); });
     renderChips($("viaChips"), VIA, pay.via, function(id){ pay.via = id; $("payerField").value = ""; renderPay(); });
     renderChips($("toChips"), DEST, pay.to, function(id){ pay.to = id; renderPay(); });
     $("payerLabel").textContent = "3. " + via.field;
     $("payerField").placeholder = via.ph;
-    $("resTitle").textContent = "Send $1 via " + (via.phrase || via.label) + " to " + to.label;
+    $("resTitle").textContent = "Send $" + plan.price + " (" + plan.name + ") via " + (via.phrase || via.label) + " to " + to.label;
     var onRequest = !!CONTACT.whatsapp && !CONTACT.showDetails;   /* without showDetails, details are sent privately on request */
     $("destNote").textContent = onRequest ? "Payment details" : to.note;
     $("destDetail").textContent = onRequest ? "Sent to you on WhatsApp when you ask" : to.detail;
     $("copyDest").hidden = onRequest;
     var who = $("payerField").value.trim();
-    var note = BRAND.name + " unlock, $1 via " + (via.phrase || via.label) + (who ? ", from " + who : "") + ". Ref " + REF;
+    var note = BRAND.name + " unlock, " + plan.name + " $" + plan.price + " via " + (via.phrase || via.label) + (who ? ", from " + who : "") + ". Ref " + REF;
     $("noteText").textContent = note;
     var a = $("sendNote");
     if (CONTACT.whatsapp) {
@@ -582,10 +586,11 @@ var UNLOCK_HASHES = ["dfa9ed39b80d521a455d9f2be036f4152420eba96a88972422292301d4
   $("unlockBtn").addEventListener("click", function(){
     var code = $("codeField").value.toUpperCase().replace(/[^A-Z0-9]/g, "");
     if (code.length < 6) { $("unlockMsg").textContent = "Enter the code you were sent."; return; }
-    if (UNLOCK_HASHES.indexOf(sha256hex(code)) >= 0) {
-      state.unlockUntil = Date.now() + DAYS * 86400000; save(); renderStatus();
+    var hh = sha256hex(code), yr = YEAR_HASHES.indexOf(hh) >= 0;
+    if (yr || UNLOCK_HASHES.indexOf(hh) >= 0) {
+      state.unlockUntil = Date.now() + (yr ? 366 : DAYS) * 86400000; save(); renderStatus();
       $("lockMsg").hidden = true;
-      $("unlockMsg").textContent = "Unlocked for 30 days. Thank you!";
+      $("unlockMsg").textContent = yr ? "Unlocked for a year. Thank you!" : "Unlocked for 31 days. Thank you!";
       $("codeField").value = "";
     } else {
       $("unlockMsg").textContent = "That code did not match. Check it and try again.";
