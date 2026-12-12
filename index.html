@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VrWVJkYWl1AzFxeglG+EA+YvdIgrPiXe0O+fjSaejwo=' 'sha256-BwFXOy5KsRli0Rj0O7HHQJqLq+iLRVszh/HpPbRZWtY=' 'sha256-uMUkCsD/MXZKHJWpCIUc1pYrvGeVsCtD5hQ30dOgQVU='; style-src 'sha256-5Fuezmjj2Y9lKg9v/8/GCm4mxUDK8G/wDyw9NcK70Ow=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; manifest-src 'self'; worker-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bogByvQe3Fhq2OV3ANgWvwHb891sxRpARHDpD+LVyr0=' 'sha256-BwFXOy5KsRli0Rj0O7HHQJqLq+iLRVszh/HpPbRZWtY=' 'sha256-uMUkCsD/MXZKHJWpCIUc1pYrvGeVsCtD5hQ30dOgQVU='; style-src 'sha256-5Fuezmjj2Y9lKg9v/8/GCm4mxUDK8G/wDyw9NcK70Ow=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; manifest-src 'self'; worker-src 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#066b75">
@@ -229,7 +229,8 @@ var BRAND = {name:"BillPing"};
 var CONTACT = {whatsapp:"923009560955",showDetails:true};   /* your WhatsApp number with country code, digits only, for payment notes */
 var DEST = [
   {id:"skrill", label:"Skrill", note:"Skrill email", detail:atob("SGF6ZWwuTnlsZUBnbWFpbC5jb20=")},
-  {id:"easypaisa", label:"Easypaisa", note:"Easypaisa account (IBAN)", detail:atob("UEsxN1RNRkIwMDAwMDAwMDYxMjg0MDQ5")}
+  {id:"easypaisa", label:"Easypaisa", note:"Easypaisa account (IBAN)", detail:atob("UEsxN1RNRkIwMDAwMDAwMDYxMjg0MDQ5")},
+  {id:"remitly", label:"Remitly", note:"Remitly payment link (US, Canada or UK payers)", detail:"https://remit.ly/pay/hazelnylem9427"}
 ];
 var VIA = [
   {id:"bank",      label:"Bank transfer", phrase:"bank transfer", field:"Name on your bank account", ph:"Account holder name"},
